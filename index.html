@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Document Diff Workbench</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="diff.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1>Document Diff Workbench</h1>
+        <p>Compare revisions with an IDE-style split diff and focused change feeds.</p>
+      </header>
+
+      <section class="editor">
+        <div class="editor-panel">
+          <header class="panel-title">
+            <label for="originalText">Original</label>
+            <span class="panel-hint">⌘⏎ or Ctrl+Enter to diff</span>
+          </header>
+          <textarea
+            id="originalText"
+            placeholder="Paste the original text here"
+          ></textarea>
+        </div>
+
+        <div class="editor-panel">
+          <header class="panel-title">
+            <label for="revisedText">Revised</label>
+            <span class="panel-hint">⌘⏎ or Ctrl+Enter to diff</span>
+          </header>
+          <textarea
+            id="revisedText"
+            placeholder="Paste the revised text here"
+          ></textarea>
+        </div>
+      </section>
+
+      <section class="controls">
+        <div class="control-group">
+          <button id="compareButton" class="primary">Run Diff ⌘⏎</button>
+          <button id="clearButton" type="button">Clear</button>
+        </div>
+        <div class="control-group compact">
+          <label class="toggle">
+            <input type="checkbox" id="ignoreCaseToggle" />
+            <span>Ignore letter case</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="ignoreWhitespaceToggle" checked />
+            <span>Trim whitespace</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="summary" id="summary" aria-live="polite"></section>
+
+      <section class="diff-shell">
+        <header class="diff-header">
+          <h2>Split Diff</h2>
+          <div class="diff-meta" id="diffMeta"></div>
+        </header>
+        <div class="split-head">
+          <div class="split-head-column">Original</div>
+          <div class="split-head-column">Revised</div>
+        </div>
+        <div class="diff-split" id="diffSplit" aria-live="polite"></div>
+      </section>
+
+      <section class="changes">
+        <div class="change-panel">
+          <h3>Additions</h3>
+          <div
+            id="additionsPanel"
+            class="change-list"
+            aria-live="polite"
+          ></div>
+        </div>
+        <div class="change-panel">
+          <h3>Deletions</h3>
+          <div
+            id="deletionsPanel"
+            class="change-list"
+            aria-live="polite"
+          ></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p class="privacy">
+          <strong>Privacy:</strong> All processing happens in your browser&mdash;no data is
+          uploaded or stored on a server. Clear the editors or close the tab when you're done
+          with sensitive content.
+        </p>
+        <p class="repo">
+          View the source on
+          <a
+            href="https://github.com/NimiqToolbox/staticdocumentdiffchecker"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            GitHub</a
+          >.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
